@@ -3,12 +3,12 @@ import { SpeicherService } from '../speicher-service';
 import { DialogToastHelferService } from '../dialog-toast-helfer-service';
 
 
-@Component({
+@Component( {
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   standalone: false,
-})
+} )
 export class HomePage {
 
   /**
@@ -43,30 +43,30 @@ export class HomePage {
       return;
     }
 
-    const bedeutungenArray = await this.speicherService.holeBedeutungenFuerAbk(this.abkuerzung);
+    const bedeutungenArray = await this.speicherService.holeBedeutungenFuerAbk( this.abkuerzung );
 
-    if (bedeutungenArray !== null && bedeutungenArray !== undefined) {
+    if ( bedeutungenArray !== null && bedeutungenArray !== undefined ) {
 
         const anzahl = bedeutungenArray.length;
 
         let bedeutungenString = "";
         const lastIndex = anzahl - 1;
-        for (let i = 0; i < anzahl; i++) {
+        for ( let i = 0; i < anzahl; i++ ) {
 
           bedeutungenString += bedeutungenArray[i];
 
-          if (anzahl > 0 && i !== lastIndex) { bedeutungenString += "\n"; } // siehe CSS-Definition in global.scss
+          if ( anzahl > 0 && i !== lastIndex ) { bedeutungenString += "\n"; }
         }
 
         const titel = `Ergebnis für "${this.abkuerzung}" (${anzahl}):`;
-        this.dialogToastHelferService.zeigeDialog(titel, bedeutungenString );
+        this.dialogToastHelferService.zeigeDialog( titel, bedeutungenString );
 
         this.abkuerzung = "";
 
       } else {
 
         const nachricht = `Keine Bedeutungen für "${this.abkuerzung}" gefunden.`;
-        this.dialogToastHelferService.zeigeDialog("Nichts gefunden",  nachricht);
+        this.dialogToastHelferService.zeigeDialog( "Nichts gefunden",  nachricht );
       }
     }
 

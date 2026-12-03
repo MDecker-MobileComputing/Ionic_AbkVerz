@@ -4,6 +4,14 @@
  */
 export class AbkBedeutung {
 
+    /**
+     * Konstruktor für die Erstellung eines AbkBedeutung-Objekts.
+     *
+     * @param abkuerzung Die Abkürzung, z.B. "OOO"
+     *
+     * @param bedeutungen Ein Array mit den zugehörigen Bedeutungen,
+     *        z.B. [ "Out of Order", "Out of Office" ]
+     */
     constructor( public abkuerzung : string,
                  public bedeutungen: string[]
                ) {}

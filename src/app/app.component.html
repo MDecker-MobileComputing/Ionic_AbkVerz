@@ -1,19 +1,21 @@
 <ion-app>
-  <ion-menu contentId="main-content">
-  <ion-header>
-    <ion-toolbar color="primary">
-      <ion-title>Menü</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  <ion-content>
-    <ion-list>
-      <ion-item routerLink="/home"            routerDirection="forward" (click)="menuSchliessen()" >Hauptseite</ion-item>
-      <ion-item routerLink="/liste"           routerDirection="forward" (click)="menuSchliessen()" >Liste aller Abkürzungen</ion-item>
-      <ion-item routerLink="/hinzufuegen"     routerDirection="forward" (click)="menuSchliessen()" >Einträge hinzufügen</ion-item>
-      <ion-item routerLink="/loeschbedeutung" routerDirection="forward" (click)="menuSchliessen()" >Bedeutung löschen</ion-item>
-      <ion-item routerLink="/hilfe"           routerDirection="forward" (click)="menuSchliessen()" >Hilfe</ion-item>
-    </ion-list>
-  </ion-content>
-</ion-menu>
-<ion-router-outlet id="main-content"></ion-router-outlet><!-- Attribut "main" ist wichtig, siehe https://www.damirscorner.com/blog/posts/20190906-MakingAMenuWorkInIonic4.html -->
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-content>
+        <ion-list id="inbox-list">
+          <ion-list-header>AbkVerz</ion-list-header>
+
+          @for (p of appPages; track p; let i = $index) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
 </ion-app>

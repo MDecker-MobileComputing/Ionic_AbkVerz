@@ -1,6 +1,4 @@
 import { Component } from '@angular/core';
-import { MenuController } from '@ionic/angular';
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -9,10 +7,11 @@ import { MenuController } from '@ionic/angular';
 })
 export class AppComponent {
 
-  constructor(private menuController: MenuController) {}
-
-  menuSchliessen() {
-
-    this.menuController.close();
-  }
+  protected readonly appPages = [
+    { title: 'Home'      , url: '/home'           , icon: 'home'        },
+    { title: 'Hinzufügen', url: '/hinzufuegen'    , icon: 'add'         },
+    { title: 'Liste'     , url: '/liste'          , icon: 'list'        },
+    { title: 'Löschen'   , url: '/loeschbedeutung', icon: 'trash'       },
+    { title: 'Hilfe'     , url: '/hilfe'          , icon: 'help-circle' }
+  ];
 }

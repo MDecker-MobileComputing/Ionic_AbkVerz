@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertController, IonItemSliding } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 import { SpeicherService } from '../speicher-service';
 import { DialogToastHelferService } from '../dialog-toast-helfer-service';
 import { AbkBedeutung } from '../abk-bedeutung';
@@ -72,7 +72,7 @@ export class ListePage {
    *
    * @param slider  Slider-Element, das im Fall des Abbruchs programmatisch zu schließen ist.
    */
-  public async onLoeschen(abkuerzung: string, slider: IonItemSliding) {
+  public async onLoeschen(abkuerzung: string, slider: any) {
 
     const jaButton = {
         text: "Weiter",
